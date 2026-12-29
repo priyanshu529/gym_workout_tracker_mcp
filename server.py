@@ -50,31 +50,23 @@ def create_workout(workout_date:str,muscle_group:str,notes:str=""):
 @mcp.tool()
 def add_exercise(session_id:int,exercise_name:str,equipment:str=""):
     """Add an exercise to an existing workout session."""
-
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute("""
-            INSERT INTO exercises
-            (session_id,exercise_name,equipment)
-            SELECT id,%s,%s 
-            FROM workout_sessions
-            where id=%s
-            RETURNING id;
-            """)
+                INSERT INTO exercises
+                (session_id, exercise_name, equipment)
+                SELECT id, %s, %s
+                FROM workout_sessions
+                WHERE id = %s
+                RETURNING id;
+            """, (exercise_name, equipment, session_id))  # fix 1
 
-        result=cur.fetchone()
+            result = cur.fetchone()  # fix 2: inside the cursor block
 
-        if result is None:
-            return {"error":"workout session not found"}
+            if result is None:
+                return {"error": "workout session not found"}
 
-        exercise_id = result[0]
-
-    return {
-        "message": "Exercise added successfully",
-        "exercise_id": exercise_id,
-        "exercise_name": exercise_name,
-        "equipment": equipment
-    }
+            exercise_id = result[0]
 
 #3 log sets
 @mcp.tool()
