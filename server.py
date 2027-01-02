@@ -14,7 +14,9 @@ if not auth0_domain:
 if not resource_server_url:
     raise ValueError("RESOURCE_SERVER_URL environment variable is required")
 
+print("A: before verifier", flush=True)
 token_verifier = create_auth0_verifier()
+print("B: verifier created", flush=True)
 
 
 mcp=FastMCP(name="gym Tracker",
@@ -463,6 +465,8 @@ def delete_workout(session_id: int):
 
 if __name__ == "__main__":
 
+    print("C: starting DB init", flush=True)
     initalize_db()
+    print("D: starting server", flush=True)
 
     mcp.run(transport="streamable-http")
