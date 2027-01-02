@@ -1,3 +1,11 @@
 fastmcp
-psycopg[binary]>=3.2
+
+mcp
+
+pydantic
+
+psycopg[binary]
+
 python-dotenv
+
+PyJWT[crypto]

@@ -1,6 +1,6 @@
 import os
 from datetime import date
-from fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP
 from utils.auth import create_auth0_verifier
 from mcp.server.auth.settings import AuthSettings
 from database import get_connection,initalize_db
@@ -19,6 +19,7 @@ token_verifier = create_auth0_verifier()
 
 mcp=FastMCP(name="gym Tracker",
     host="0.0.0.0",
+    port=int(os.environ.get("PORT", 8000)),
     # OAuth Configuration
     token_verifier=token_verifier,
     auth=AuthSettings(
@@ -464,9 +465,4 @@ if __name__ == "__main__":
 
     initalize_db()
 
-    mcp.run(
-        transport="http",
-        host="0.0.0.0",
-        port=int(os.getenv("PORT", 8000)),
-        path="/mcp"
-    )
+    mcp.run(transport="streamable-http")
