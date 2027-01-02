@@ -1,6 +1,6 @@
 fastmcp
 
-mcp
+mcp>=1.12,<2
 
 pydantic
 
